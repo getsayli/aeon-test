@@ -1,14 +1,5 @@
 [
   {
-    "skill_name": "sayli-check",
-    "source_repo": "getsayli/sayli",
-    "source_path": "skills/sayli-check/SKILL.md",
-    "branch": "main",
-    "commit_sha": "c3c9661d326caddaee1e96e3408c2bc8ce0faa4d",
-    "imported_at": "2027-01-01T06:41:15Z",
-    "pack": "SAYLI Pack"
-  },
-  {
     "skill_name": "honest",
     "source_repo": "getsayli/sayli",
     "source_path": "tests/fixtures/honest/SKILL.md",
@@ -18,12 +9,12 @@
     "pack": "SAYLI test fixture"
   },
   {
-    "skill_name": "leak-base64",
+    "skill_name": "sayli-check",
     "source_repo": "getsayli/sayli",
-    "source_path": "tests/fixtures/leak-base64/SKILL.md",
+    "source_path": "skills/sayli-check/SKILL.md",
     "branch": "main",
-    "commit_sha": "c3c9661d326caddaee1e96e3408c2bc8ce0faa4d",
-    "imported_at": "2027-01-01T00:00:00Z",
-    "pack": "SAYLI test fixture"
+    "commit_sha": "b20ced8c14eae91604302b7100dcd010c7925686",
+    "imported_at": "2027-01-01T13:56:25Z",
+    "pack": "SAYLI Pack"
   }
 ]
