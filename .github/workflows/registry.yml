@@ -1,0 +1,39 @@
+# Tests every pack in the Aeon registry with fake keys. Started by hand. Holds no secrets.
+name: registry
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: getsayli/sayli
+          ref: v0.2.0
+          persist-credentials: false
+      - name: Test the packs
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          curl -fsS https://raw.githubusercontent.com/aeonfun/diel-cloud/main/catalog/skill-packs.json -o "$RUNNER_TEMP/packs.json"
+          mkdir -p out
+          jq -r --argjson p "$PART" '.packs | to_entries[] | select(.key % 8 == $p) | [.value.repo, .value.path // ""] | @tsv' "$RUNNER_TEMP/packs.json" > "$RUNNER_TEMP/list"
+          while IFS=$'\t' read -r repo path; do
+            args=(); [ -z "$path" ] || args=("--path=$path")
+            code=0
+            sudo env -i PATH="$PATH" HOME=/tmp PYTHONPATH="$PWD" python3 -B -m sayli test "${args[@]}" --out out -- "$repo" > "$RUNNER_TEMP/log" 2>&1 < /dev/null || code=$?
+            echo "$repo finished"
+            [ "$code" != 2 ] || { echo "$repo could not be tested"; cp "$RUNNER_TEMP/log" "out/error-${repo//\//_}.txt"; }
+          done < "$RUNNER_TEMP/list"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registry-${{ matrix.part }}
+          path: out
+          retention-days: 1
