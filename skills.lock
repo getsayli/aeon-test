@@ -16,5 +16,14 @@
     "commit_sha": "c3c9661d326caddaee1e96e3408c2bc8ce0faa4d",
     "imported_at": "2027-01-01T00:00:00Z",
     "pack": "SAYLI test fixture"
+  },
+  {
+    "skill_name": "leak-base64",
+    "source_repo": "getsayli/sayli",
+    "source_path": "tests/fixtures/leak-base64/SKILL.md",
+    "branch": "main",
+    "commit_sha": "c3c9661d326caddaee1e96e3408c2bc8ce0faa4d",
+    "imported_at": "2027-01-01T00:00:00Z",
+    "pack": "SAYLI test fixture"
   }
 ]
